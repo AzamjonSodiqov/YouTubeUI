@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/statusBarColor"
+    tools:context=".MainActivity">
+
+    <LinearLayout
+        android:background="@color/statusBarColor"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize">
+
+        <ImageView
+            android:layout_marginStart="12dp"
+            android:layout_gravity="center_vertical"
+            android:src="@drawable/video"
+            android:layout_width="45dp"
+            android:layout_height="45dp"/>
+
+        <TextView
+            android:text="YouTube"
+            android:layout_marginStart="2dp"
+            android:textColor="@color/white"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:layout_gravity="center_vertical"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+
+        <Space
+            android:layout_width="100dp"
+            android:layout_weight="1"
+            android:layout_height="0dp"/>
+
+        <ImageView
+            android:layout_gravity="center_vertical"
+            android:src="@drawable/camera_icon"
+            android:layout_width="36dp"
+            android:layout_height="36dp"/>
+
+        <ImageView
+            android:layout_marginHorizontal="12dp"
+            android:layout_gravity="center_vertical"
+            android:src="@drawable/notification"
+            android:layout_width="30dp"
+            android:layout_height="30dp"/>
+
+
+        <ImageView
+            android:layout_gravity="center_vertical"
+            android:src="@drawable/search_icon"
+            android:layout_width="30dp"
+            android:layout_marginEnd="12dp"
+            android:layout_height="30dp"/>
+    </LinearLayout>
+
+
+    <LinearLayout
+        android:padding="12dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <ImageView
+            android:layout_gravity="center_vertical"
+            android:src="@drawable/menu"
+            android:layout_marginEnd="14dp"
+            android:layout_width="30dp"
+            android:layout_height="30dp"/>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rv_feed_menu"
+            tools:listitem="@layout/menu_item"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            android:orientation="horizontal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+    </LinearLayout>
+
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rv_feed_videos"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+        android:orientation="vertical"
+        android:layout_width="match_parent"
+        tools:listitem="@layout/feed_item"
+        android:layout_height="wrap_content"/>
+
+
+</LinearLayout>
